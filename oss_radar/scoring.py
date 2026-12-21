@@ -108,7 +108,12 @@ def classify_clusters(text: str, language: str = "") -> list[str]:
     return matched or ["general-oss"]
 
 
-def assess_repo(repo: dict[str, Any], *, now: datetime | None = None) -> RepoAssessment:
+def assess_repo(
+    repo: dict[str, Any],
+    *,
+    now: datetime | None = None,
+    risk_threshold: int = RISK_THRESHOLD,
+) -> RepoAssessment:
     """Compute anti-spam risk score, signal score, and trend clusters for one repo."""
     ref_now = now or datetime.now(timezone.utc)
     full_name = str(repo.get("full_name") or "")
@@ -171,7 +176,7 @@ def assess_repo(repo: dict[str, Any], *, now: datetime | None = None) -> RepoAss
     elif license_key not in OSI_LICENSES:
         warnings.append(f"non_standard_license({license_key})")
 
-    is_suspicious = risk_score >= RISK_THRESHOLD
+    is_suspicious = risk_score >= risk_threshold
 
     # Signal score (0–100): emphasizes velocity, fork engagement health, freshness, and openness.
     velocity_pts = min(45.0, math.log10(max(1.0, stars_per_day)) * 13.5)
@@ -238,6 +243,7 @@ def analyze_batch(
     repos: list[dict[str, Any]],
     *,
     now: datetime | None = None,
+    risk_threshold: int = RISK_THRESHOLD,
 ) -> tuple[list[RepoAssessment], list[RepoAssessment], dict[str, int]]:
     """Score repos and split into (clean_ranked, filtered_noise, cluster_counts)."""
     clean: list[RepoAssessment] = []
@@ -245,7 +251,7 @@ def analyze_batch(
     cluster_counts: dict[str, int] = {}
 
     for repo in repos:
-        result = assess_repo(repo, now=now)
+        result = assess_repo(repo, now=now, risk_threshold=risk_threshold)
         if result.is_suspicious:
             filtered.append(result)
         else:

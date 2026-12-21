@@ -22,6 +22,18 @@ Raw GitHub search and trending pages are increasingly polluted by zero-fork star
 
 ---
 
+## Two Editions: Lite (大众版) vs. Pro (专业版)
+
+| 维度 | 大众版 (`--edition lite`) | 专业版 (`--edition pro`) |
+| --- | --- | --- |
+| **目标人群** | 泛科技爱好者、产品经理、内容创作者、副业玩家 | 工程师、开源作者、AI 架构师、VC / 技术投研 |
+| **阅读方式** | 30 秒看懂：星级推荐 + 🔥热度标签 + 大白话分类 | 全量量化表：`Signal`、`Risk`、`Fork%`、`★/day`、`License` |
+| **刷星过滤** | 静默屏蔽并给出一句“防坑小贴士” | 完整拦截审计表 + 命中的规则明细 + 可调阈值 (`--risk-threshold`) |
+| **机会挖掘** | 翻译成“大家在吐槽什么 → 你可以做什么” | 原始加权信号频次 + 高赞 Issue 证据链接 + JSON 导出 |
+| **自动化/集成** | 精选图文直读 / 适合周刊、群聊、自媒体分享 | CLI + stdio MCP Server + Agent Skill + GitHub Actions CI |
+
+---
+
 ## Quick Start
 
 Requires Python 3.10+ and **zero pip dependencies**. Uses your existing `gh` CLI authentication automatically when available, or falls back to `GITHUB_TOKEN` + stdlib `urllib`.
@@ -30,17 +42,21 @@ Requires Python 3.10+ and **zero pip dependencies**. Uses your existing `gh` CLI
 git clone https://github.com/dengking-ai/oss-radar.git
 cd oss-radar
 
-# 1. Scan the last 7 days, filter spam, and mine issues from the top 4 breakout repos
-python3 -m oss_radar scan --days 7 --limit 25 --mine-issues 4
+# Lite Edition (大众精选版): jargon-free digest for everyday readers & creators
+python3 -m oss_radar scan --edition lite --days 7 --limit 25 --mine-issues 4
 
-# 2. Focus on a language or topic
+# Pro Edition (专业分析版): full metrics, anti-spam audit & tunable thresholds
+python3 -m oss_radar scan --edition pro --days 7 --limit 25 --risk-threshold 40 --min-signal 80 --mine-issues 4
+
+# Focus on a language or topic
 python3 -m oss_radar scan --days 14 --language rust --min-stars 100
 python3 -m oss_radar scan --days 30 --topic mcp --mine-issues 5 --format json
 
-# 3. Deep-dive one breakout repository's open issues for MVP angles
-python3 -m oss_radar opportunities walidboulanouar/freefall
+# Deep-dive one breakout repository's open issues (supports --edition lite|pro)
+python3 -m oss_radar opportunities walidboulanouar/freefall --edition lite
+python3 -m oss_radar opportunities walidboulanouar/freefall --edition pro
 
-# 4. Audit a single repo's organic health vs. star-farming risk
+# Audit a single repo's organic health vs. star-farming risk
 python3 -m oss_radar audit owner/repo
 ```
 

@@ -105,6 +105,80 @@ class OpportunityAndProtocolTests(unittest.TestCase):
         assert unknown_resp is not None
         self.assertEqual(unknown_resp["error"]["code"], -32601)
 
+    def test_lite_edition_hides_jargon_and_keeps_plain_guidance(self) -> None:
+        from oss_radar.report import render_opportunity_lite_markdown, render_scan_lite_markdown
+
+        clean, filtered, clusters = analyze_batch(
+            [
+                {
+                    "full_name": "org/voice-app",
+                    "description": "Voice + screen agent alternative to Skydive.",
+                    "stars": 5000,
+                    "forks": 600,
+                    "language": "Python",
+                    "license": "MIT",
+                    "created_at": "2026-12-16T00:00:00Z",
+                },
+                {
+                    "full_name": "org/spam",
+                    "description": "Free credits https://tinyurl.com/abc",
+                    "stars": 800,
+                    "forks": 0,
+                    "language": "",
+                    "created_at": "2026-12-20T00:00:00Z",
+                },
+            ],
+            risk_threshold=40,
+        )
+        opp = mine_opportunities(
+            "org/voice-app",
+            [
+                {
+                    "number": 5,
+                    "title": "Need Windows version",
+                    "body": "macOS only right now.",
+                    "url": "https://github.com/org/voice-app/issues/5",
+                    "comments": 12,
+                    "reactions_plus1": 9,
+                }
+            ],
+        )
+        md = render_scan_lite_markdown(
+            since_date="2026-12-14",
+            clean=clean,
+            filtered=filtered,
+            clusters=clusters,
+            opportunities=[opp],
+        )
+        self.assertIn("大众精选版", md)
+        self.assertIn("语音/桌面操控助手", md)
+        self.assertIn("防坑小贴士", md)
+        self.assertNotIn("url_shortener_in_description", md)
+        self.assertNotIn("Fork%", md)
+
+        opp_md = render_opportunity_lite_markdown(opp)
+        self.assertIn("大家都在吐槽什么", opp_md)
+        self.assertIn("跨平台", opp_md)
+
+    def test_custom_risk_threshold_toggles_filtering(self) -> None:
+        borderline = [
+            {
+                "full_name": "org/borderline",
+                "description": "Tiny app with no forks yet.",
+                "stars": 950,
+                "forks": 0,
+                "language": "HTML",
+                "created_at": "2026-12-14T00:00:00Z",
+            }
+        ]
+        clean_strict, filtered_strict, _ = analyze_batch(borderline, risk_threshold=40)
+        self.assertEqual(len(clean_strict), 0)
+        self.assertEqual(len(filtered_strict), 1)
+
+        clean_loose, filtered_loose, _ = analyze_batch(borderline, risk_threshold=80)
+        self.assertEqual(len(clean_loose), 1)
+        self.assertEqual(len(filtered_loose), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
