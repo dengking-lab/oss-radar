@@ -1,4 +1,4 @@
-name: Weekly OSS Radar
+name: Weekly OSS Radar & Pages
 
 on:
   schedule:
@@ -16,9 +16,15 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  radar:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -29,22 +35,41 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate weekly opportunity report
+      - name: Generate Lite, Pro reports & static Pages board
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OSS_RADAR_USE_URLLIB: "1"
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
           MINE="${{ github.event.inputs.mine_issues || '5' }}"
-          python3 -m oss_radar scan \
-            --days "$DAYS" \
-            --limit 30 \
-            --mine-issues "$MINE" \
-            --output radar-report.md
-          cat radar-report.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p _site
+          python3 -m oss_radar scan --edition lite --days "$DAYS" --limit 30 --mine-issues "$MINE" --output _site/weekly-lite.md
+          python3 -m oss_radar scan --edition pro --days "$DAYS" --limit 30 --mine-issues "$MINE" --output _site/weekly-pro.md
+          python3 -m oss_radar scan --format html --days "$DAYS" --limit 30 --mine-issues "$MINE" --output _site/index.html
+          cat _site/weekly-lite.md >> "$GITHUB_STEP_SUMMARY"
+          echo -e "\n---\n" >> "$GITHUB_STEP_SUMMARY"
+          cat _site/weekly-pro.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload report artifact
+      - name: Upload markdown reports artifact
         uses: actions/upload-artifact@v4
         with:
-          name: oss-radar-weekly-report
-          path: radar-report.md
+          name: oss-radar-weekly-reports
+          path: |
+            _site/weekly-lite.md
+            _site/weekly-pro.md
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

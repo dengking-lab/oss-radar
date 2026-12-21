@@ -179,6 +179,33 @@ class OpportunityAndProtocolTests(unittest.TestCase):
         self.assertEqual(len(clean_loose), 1)
         self.assertEqual(len(filtered_loose), 0)
 
+    def test_render_board_html_embeds_safe_json_and_switcher(self) -> None:
+        from oss_radar.site import render_board_html
+
+        clean, filtered, clusters = analyze_batch(
+            [
+                {
+                    "full_name": "org/demo",
+                    "description": "Tiny MCP server </script><script>alert(1)</script>",
+                    "stars": 1500,
+                    "forks": 180,
+                    "language": "Rust",
+                    "license": "MIT",
+                    "created_at": "2026-12-16T00:00:00Z",
+                }
+            ]
+        )
+        html_out = render_board_html(
+            since_date="2026-12-14",
+            clean=clean,
+            filtered=filtered,
+            clusters=clusters,
+        )
+        self.assertIn("大众版 Lite", html_out)
+        self.assertIn("专业版 Pro", html_out)
+        self.assertIn("<\\/script>", html_out)
+        self.assertNotIn("</script><script>alert(1)</script>", html_out)
+
 
 if __name__ == "__main__":
     unittest.main()

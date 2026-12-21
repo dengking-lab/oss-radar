@@ -26,6 +26,7 @@ from .report import (
     render_scan_markdown,
 )
 from .scoring import RISK_THRESHOLD, analyze_batch, assess_repo
+from .site import render_board_html
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -49,7 +50,7 @@ def _build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--top", type=int, default=20, help="Max clean repos displayed in Markdown (default: 20; lite defaults nicely to 10 if unchanged).")
     scan.add_argument("--mine-issues", type=int, default=0, help="Mine top open issues for the top N clean repos.")
     scan.add_argument("--issue-limit", type=int, default=15, help="Open issues inspected per repo (default: 15).")
-    scan.add_argument("--format", choices=["markdown", "json"], default="markdown", help="Output format.")
+    scan.add_argument("--format", choices=["markdown", "json", "html"], default="markdown", help="Output format (markdown, json, or static html board).")
     scan.add_argument("--hide-filtered", action="store_true", help="Hide the filtered noise audit table (Pro).")
     scan.add_argument("--input-json", help="Read raw repository JSON array from file instead of calling GitHub API.")
     scan.add_argument("--output", "-o", help="Write report output to a file path.")
@@ -119,6 +120,15 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             clusters=clusters,
             opportunities=opportunities,
             edition=args.edition,
+            risk_threshold=args.risk_threshold,
+        )
+    elif args.format == "html":
+        output = render_board_html(
+            since_date=since_date,
+            clean=clean,
+            filtered=filtered,
+            clusters=clusters,
+            opportunities=opportunities,
             risk_threshold=args.risk_threshold,
         )
     elif args.edition == "lite":

@@ -1,81 +1,82 @@
+<div align="center">
+
 # oss-radar
 
-> **Zero-dependency GitHub trending opportunity radar** — filter out star-farmed spam, cluster emerging weekly trends, and mine open issues for concrete MVP differentiation angles. Ships as **CLI + stdio MCP Server + Agent Skill**.
+**Catch star-farmed spam (`2,865★ / 0 forks`) and mine real GitHub Trending MVP opportunities in one zero-dependency command.**
 
-零依赖的 GitHub 开源热榜机会雷达：自动过滤刷星/引流垃圾库、聚合每周趋势赛道、挖掘热门仓库高赞 Issue 里的真实痛点缺口。内置 **CLI、stdio MCP Server 和可复用 Agent Skill（`SKILL.md`）**。
+**English** · [简体中文](README.zh-CN.md) · [Live Weekly Board (GitHub Pages)](https://dengking-ai.github.io/oss-radar/) · [Lite Sample](examples/weekly-2026-12-20-lite.md) · [Pro Sample](examples/weekly-2026-12-20.md)
 
----
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](pyproject.toml)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-16a34a.svg)](#quick-start)
 
-## Why `oss-radar`?
-
-Raw GitHub search and trending pages are increasingly polluted by zero-fork star-farmed spam repos (`2,800+ ★ / 0 🍴`), shortened marketing links, and viral noise — and they don't tell you **what to build next**.
-
-| Capability | GitHub Trending | Star History | **`oss-radar`** |
-| --- | :---: | :---: | :---: |
-| Fresh weekly discovery (`created` / `pushed`) | ✓ | ✓ | ✓ |
-| Anti-spam star-farming audit (transparent risk reasons) | — | — | **✓** |
-| Trend clustering (`voice-desktop-agent`, `mcp-and-tooling`, etc.) | — | — | **✓** |
-| **Issue-driven gap mining** with real issue links | — | — | **✓** |
-| Zero external dependencies (Python 3.10+ stdlib) | — | — | **✓** |
-| Stdio **MCP Server** + reusable **`SKILL.md`** | — | — | **✓** |
-| GitHub Actions weekly digest workflow | — | — | **✓** |
+</div>
 
 ---
 
-## Two Editions: Lite (大众版) vs. Pro (专业版)
+Raw GitHub search and trending lists are noisy: zero-fork spam clones, shortened promo links, and huge legacy repos hide the real signals — and never tell you **what gap to build next**.
 
-| 维度 | 大众版 (`--edition lite`) | 专业版 (`--edition pro`) |
+**`oss-radar` is a single-repo, dual-audience radar:**
+- **Public front door (Lite / GitHub Pages):** A zero-login, auto-updated weekly board & plain-language digest for everyday readers, PMs, and creators.
+- **Builder engine (Pro / CLI + MCP + Skill):** Full metrics, transparent anti-spam risk reasons, tunable thresholds, and issue-backed MVP briefs for engineers and AI agents.
+
+## Live Proof (Week of Dec 14–20, 2026)
+
+From scanning the top 25 newly created GitHub repos:
+
+| What Raw Search Showed | What `oss-radar` Did |
+| --- | --- |
+| `ChipBeeRegister/Lossless-Scaling-2026` (**2,865★ / 0 forks** in 0.3d) | **Blocked (Risk 105)** — `extreme_low_fork_ratio(0.00%)`, `fresh_zero_fork_spike` |
+| `IA-pour-adultes/ai-best-video-tool` (**1,241★ / 0 forks**, `tinyurl.com`) | **Blocked (Risk 180)** — `url_shortener_in_description`, `external_link_without_code` |
+| `stefaniaeth2/uncensored-ai-photo-video-generator` (**1,446★ / 2 forks**) | **Blocked (Risk 185)** — `spam_marketing_language`, `fresh_zero_fork_spike` |
+| `walidboulanouar/freefall` (**36.4k★ / 6.2k forks**, MIT) | **Surfaced (Score 98.0)** → Mined top gap: `#63 Windows and Linux: help wanted` (115 comments, `cross-platform`) |
+
+See full snapshots: [Pro Report](examples/weekly-2026-12-20.md) · [Lite Digest](examples/weekly-2026-12-20-lite.md).
+
+---
+
+## Lite vs. Pro Edition (Same Tool, Two Reading Modes)
+
+| Dimension | Lite (`--edition lite`) | Pro (`--edition pro`) |
 | --- | --- | --- |
-| **目标人群** | 泛科技爱好者、产品经理、内容创作者、副业玩家 | 工程师、开源作者、AI 架构师、VC / 技术投研 |
-| **阅读方式** | 30 秒看懂：星级推荐 + 🔥热度标签 + 大白话分类 | 全量量化表：`Signal`、`Risk`、`Fork%`、`★/day`、`License` |
-| **刷星过滤** | 静默屏蔽并给出一句“防坑小贴士” | 完整拦截审计表 + 命中的规则明细 + 可调阈值 (`--risk-threshold`) |
-| **机会挖掘** | 翻译成“大家在吐槽什么 → 你可以做什么” | 原始加权信号频次 + 高赞 Issue 证据链接 + JSON 导出 |
-| **自动化/集成** | 精选图文直读 / 适合周刊、群聊、自媒体分享 | CLI + stdio MCP Server + Agent Skill + GitHub Actions CI |
+| **Audience** | Tech enthusiasts, PMs, creators, indie builders | Engineers, OSS maintainers, AI architects, investors |
+| **Presentation** | 30-second plain-language digest, star ratings, heat badges | Full table: `Score`, `Fork%`, `★/day`, `License`, clusters |
+| **Anti-Spam** | Quietly filtered with a brief safety note | Full audit table + exact rules + `--risk-threshold` |
+| **Gap Mining** | "What users complain about → What to build" | Weighted signals + raw Issue links + JSON export |
+| **Delivery** | Public GitHub Pages board / shareable weekly note | CLI + stdio MCP Server + Agent Skill + GitHub Actions |
 
 ---
 
 ## Quick Start
 
-Requires Python 3.10+ and **zero pip dependencies**. Uses your existing `gh` CLI authentication automatically when available, or falls back to `GITHUB_TOKEN` + stdlib `urllib`.
+Requires Python 3.10+ and **zero pip dependencies**. Uses `gh` CLI automatically when authenticated, or falls back to `GITHUB_TOKEN` + stdlib `urllib`.
 
 ```bash
 git clone https://github.com/dengking-ai/oss-radar.git
 cd oss-radar
 
-# Lite Edition (大众精选版): jargon-free digest for everyday readers & creators
+# Lite edition (plain-language weekly digest)
 python3 -m oss_radar scan --edition lite --days 7 --limit 25 --mine-issues 4
 
-# Pro Edition (专业分析版): full metrics, anti-spam audit & tunable thresholds
+# Pro edition (full metrics, audit table & tunable thresholds)
 python3 -m oss_radar scan --edition pro --days 7 --limit 25 --risk-threshold 40 --min-signal 80 --mine-issues 4
 
-# Focus on a language or topic
-python3 -m oss_radar scan --days 14 --language rust --min-stars 100
-python3 -m oss_radar scan --days 30 --topic mcp --mine-issues 5 --format json
+# Build a standalone zero-login web dashboard (CDN-free, works globally)
+python3 -m oss_radar scan --format html --days 7 --limit 30 --mine-issues 5 --output _site/index.html
 
-# Deep-dive one breakout repository's open issues (supports --edition lite|pro)
-python3 -m oss_radar opportunities walidboulanouar/freefall --edition lite
+# Mine a breakout repo's open issues for differentiation gaps
 python3 -m oss_radar opportunities walidboulanouar/freefall --edition pro
 
 # Audit a single repo's organic health vs. star-farming risk
-python3 -m oss_radar audit owner/repo
+python3 -m oss_radar audit walidboulanouar/freefall
 ```
 
-Optional install as a CLI entrypoint:
+Optional CLI install:
 
 ```bash
 pip install --no-build-isolation -e .
 oss-radar scan --days 7
 ```
-
----
-
-## Real Output Snapshot (Week of Dec 14–20, 2026)
-
-See [`examples/weekly-2026-12-20.md`](examples/weekly-2026-12-20.md) for a full live run. Highlights from scanning the top 25 newly created repos:
-
-- **21 high-signal repos** surfaced and clustered (`mcp-and-tooling`, `agent-skills`, `voice-desktop-agent`, `native-rust-c-rewrite`, `local-inference`, `hardware-embedded`).
-- **4 star-farmed spam repos automatically caught & audited** (`0.00%–0.14%` fork ratios, shortened links / marketing bait).
-- **Issue-backed MVP angle surfaced** on `walidboulanouar/freefall`: top complaints cluster around `cross-platform` (`#63 Windows and Linux: help wanted`, 115 comments), `mcp-automation`, and `offline-byok`.
 
 ---
 
@@ -93,29 +94,24 @@ See [`examples/weekly-2026-12-20.md`](examples/weekly-2026-12-20.md) for a full 
 }
 ```
 
-Exposed tools (pure stdlib JSON-RPC 2.0 over stdio):
-- `scan_trending_repos` — Weekly discovery + anti-spam filter + trend clusters
-- `mine_repo_opportunities` — Open-issue gap mining + differentiation pitches
+Tools exposed (pure stdlib JSON-RPC 2.0 over stdio):
+- `scan_trending_repos` — Weekly discovery, anti-spam filter, trend clusters
+- `mine_repo_opportunities` — Open-issue gap mining & differentiation angles
 - `audit_repo_health` — Single-repo organic health & risk breakdown
 
 ## Agent Skill
 
-Copy [`skills/oss-radar/`](skills/oss-radar/SKILL.md) into your agent's skills directory (e.g., `~/.agents/skills/oss-radar/`).
+Copy [`skills/oss-radar/`](skills/oss-radar/SKILL.md) into your agent's skills directory (e.g. `~/.agents/skills/oss-radar/`).
 
 ---
 
-## Anti-Spam & Scoring Methodology
+## Automated Weekly Board (GitHub Pages)
 
-Every repository receives a **Risk Score** (`>= 40` flags as filtered noise, always visible in the audit table) and a **Signal Score** (`0–100`):
+The included workflow [`.github/workflows/weekly-radar.yml`](.github/workflows/weekly-radar.yml) runs every Monday at `17:00 UTC` (`09:00 AM PT`) to generate:
+1. `_site/index.html` — static Lite/Pro toggleable board deployed to GitHub Pages
+2. `_site/weekly-lite.md` & `_site/weekly-pro.md` — workflow summary + downloadable artifacts
 
-- **Risk signals:** extreme low fork ratio (`< 0.8%` for `>= 100★`), fresh zero-fork viral burst (`<= 3d`, `>= 200★`, `<= 3🍴`), URL shorteners, hype/spam phrases, external link with no detected code language, archived/disabled repos.
-- **Signal score:** log-scaled star velocity (`★/day`), healthy fork ratio band (`4%–30%`), freshness bonus, OSI license openness, and concise description clarity.
-
----
-
-## Automated Weekly Digest
-
-Enable or manually dispatch [`.github/workflows/weekly-radar.yml`](.github/workflows/weekly-radar.yml) to publish a fresh report to the GitHub Actions Step Summary and downloadable artifact every Monday at `17:00 UTC` (`09:00 AM PT`).
+To activate on your fork: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ---
 
