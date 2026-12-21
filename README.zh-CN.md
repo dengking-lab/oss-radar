@@ -104,4 +104,10 @@ python3 -m oss_radar audit walidboulanouar/freefall
 python3 -m unittest discover -s tests -v
 ```
 
+## 所属零依赖 Agent 可靠性三件套
+
+- [oss-radar](https://github.com/dengking-ai/oss-radar) — 过滤刷星假热榜、从真实 Issue 挖掘机会
+- [skill-guard](https://github.com/dengking-ai/skill-guard) — 审计与转换 `SKILL.md` / `AGENTS.md` / `.mdc`
+- [mcp-doctor](https://github.com/dengking-ai/mcp-doctor) — MCP Server 健康体检、测速与工具投毒检测
+
 开源协议：[MIT](LICENSE)

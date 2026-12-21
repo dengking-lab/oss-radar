@@ -121,6 +121,12 @@ To activate on your fork: **Settings → Pages → Build and deployment → Sour
 python3 -m unittest discover -s tests -v
 ```
 
+## Agent Reliability Stack
+
+- [oss-radar](https://github.com/dengking-ai/oss-radar) — Discover real trending repos & mine issue gaps
+- [skill-guard](https://github.com/dengking-ai/skill-guard) — Audit & convert `SKILL.md` / `AGENTS.md` / `.mdc`
+- [mcp-doctor](https://github.com/dengking-ai/mcp-doctor) — Probe, benchmark & lint MCP servers
+
 ## License
 
 [MIT](LICENSE)
