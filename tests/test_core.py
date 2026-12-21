@@ -143,22 +143,38 @@ class OpportunityAndProtocolTests(unittest.TestCase):
                 }
             ],
         )
-        md = render_scan_lite_markdown(
+        md_en = render_scan_lite_markdown(
             since_date="2026-12-14",
             clean=clean,
             filtered=filtered,
             clusters=clusters,
             opportunities=[opp],
         )
-        self.assertIn("大众精选版", md)
-        self.assertIn("语音/桌面操控助手", md)
-        self.assertIn("防坑小贴士", md)
-        self.assertNotIn("url_shortener_in_description", md)
-        self.assertNotIn("Fork%", md)
+        self.assertIn("Weekly Open-Source Pulse", md_en)
+        self.assertIn("Voice & Screen Agents", md_en)
+        self.assertIn("Anti-Spam Note", md_en)
+        self.assertNotIn("url_shortener_in_description", md_en)
+        self.assertNotIn("Fork%", md_en)
 
-        opp_md = render_opportunity_lite_markdown(opp)
-        self.assertIn("大家都在吐槽什么", opp_md)
-        self.assertIn("跨平台", opp_md)
+        md_zh = render_scan_lite_markdown(
+            since_date="2026-12-14",
+            clean=clean,
+            filtered=filtered,
+            clusters=clusters,
+            opportunities=[opp],
+            lang="zh",
+        )
+        self.assertIn("大众精选版", md_zh)
+        self.assertIn("语音/桌面操控助手", md_zh)
+        self.assertIn("防坑小贴士", md_zh)
+
+        opp_en = render_opportunity_lite_markdown(opp)
+        self.assertIn("What Users Are Asking For", opp_en)
+        self.assertIn("cross-platform", opp_en)
+
+        opp_zh = render_opportunity_lite_markdown(opp, lang="zh")
+        self.assertIn("大家都在吐槽什么", opp_zh)
+        self.assertIn("跨平台", opp_zh)
 
     def test_custom_risk_threshold_toggles_filtering(self) -> None:
         borderline = [
@@ -201,8 +217,10 @@ class OpportunityAndProtocolTests(unittest.TestCase):
             filtered=filtered,
             clusters=clusters,
         )
-        self.assertIn("大众版 Lite", html_out)
-        self.assertIn("专业版 Pro", html_out)
+        self.assertIn('<html lang="en">', html_out)
+        self.assertIn('id="lang-en"', html_out)
+        self.assertIn('id="lang-zh"', html_out)
+        self.assertIn('"default_lang": "en"', html_out)
         self.assertIn("<\\/script>", html_out)
         self.assertNotIn("</script><script>alert(1)</script>", html_out)
 

@@ -4,7 +4,7 @@
 
 **一条零依赖命令：拦截刷星假热榜（`2,865★ / 0 Fork`），从爆款开源仓库的真实 Issue 里挖掘下一个 MVP 机会。**
 
-[English](README.md) · **简体中文** · [公开每周看板 (GitHub Pages)](https://dengking-ai.github.io/oss-radar/) · [大众版样稿](examples/weekly-2026-12-20-lite.md) · [专业版样稿](examples/weekly-2026-12-20.md)
+[English](README.md) · **简体中文** · [公开每周看板 (GitHub Pages)](https://dengking-ai.github.io/oss-radar/?lang=zh) · [大众版样稿](examples/weekly-2026-12-20-lite-zh.md) · [专业版样稿](examples/weekly-2026-12-20.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](pyproject.toml)
@@ -16,7 +16,8 @@
 
 原始 GitHub 排行榜噪音越来越大：零 Fork 刷星克隆、短链引流垃圾库和老牌大仓库掩盖了真正的趋势信号——而且**永远不会告诉你下一个差异化机会在哪里**。
 
-**`oss-radar` 采用「单仓双面」设计：**
+**`oss-radar` 采用「单仓双面 + 全球化双语」设计：**
+- **默认英文面向全球 + 一键切中文（`EN | 中文`）**：GitHub Pages 看板和 CLI 默认输出英文，加 `--lang zh` 或访问 `?lang=zh` 即可切换简体中文。
 - **对外阅读层（大众版 Lite / GitHub Pages）**：零登录、免部署、每周自动更新的可视化看板与 30 秒白话摘要，面向泛科技读者、产品经理与创作者。
 - **硬核内核层（专业版 Pro / CLI + MCP + Skill）**：全量量化指标、透明反刷星规则审计、可调阈值和证据级 Issue 挖掘，面向工程师与 AI Agent 工作流。
 
@@ -31,7 +32,7 @@
 | `stefaniaeth2/uncensored-ai-photo-video-generator`（**1,446★ / 2 Fork**） | **自动拦截（Risk 185）** — `spam_marketing_language`、`fresh_zero_fork_spike` |
 | `walidboulanouar/freefall`（**36.4k★ / 6.2k Fork**，MIT） | **高信号放行（Score 98.0）** → 挖出高赞痛点：`#63 Windows and Linux: help wanted`（115 条讨论，`cross-platform`） |
 
-查看完整样稿：[大众精选版](examples/weekly-2026-12-20-lite.md) · [专业分析版](examples/weekly-2026-12-20.md)。
+查看完整样稿：[大众精选版](examples/weekly-2026-12-20-lite-zh.md) · [专业分析版](examples/weekly-2026-12-20.md)。
 
 ---
 
@@ -40,7 +41,7 @@
 | 维度 | 大众版（`--edition lite`） | 专业版（`--edition pro`） |
 | --- | --- | --- |
 | **面向人群** | 泛科技爱好者、产品经理、内容创作者、副业玩家 | 工程师、开源作者、AI 架构师、VC / 技术投研 |
-| **阅读方式** | 30 秒看懂：星级推荐 + 🔥热度标签 + 中文大白话分类 | 全量量化表：`Score`、`Fork%`、`★/day`、`License` 与簇标签 |
+| **阅读方式** | 30 秒看懂：星级推荐 + 🔥热度标签 + 易懂分类 | 全量量化表：`Score`、`Fork%`、`★/day`、`License` 与簇标签 |
 | **刷星过滤** | 静默屏蔽并附一句防坑小贴士 | 完整审计表 + 规则明细 + `--risk-threshold` 可调阈值 |
 | **机会挖掘** | 翻译成“大家在吐槽什么 → 你可以做什么” | 加权痛点信号频次 + 原始 Issue 链接 + JSON 导出 |
 | **交付形态** | 免登录 GitHub Pages 看板 / 适合周刊与群聊转发 | CLI + stdio MCP Server + Agent Skill + GitHub Actions |
@@ -55,17 +56,17 @@
 git clone https://github.com/dengking-ai/oss-radar.git
 cd oss-radar
 
-# 大众精选版：大白话周报
-python3 -m oss_radar scan --edition lite --days 7 --limit 25 --mine-issues 4
+# 大众精选版：中文大白话周报（不加 --lang 默认输出英文）
+python3 -m oss_radar scan --edition lite --lang zh --days 7 --limit 25 --mine-issues 4
 
 # 专业分析版：完整指标、审计表与自定义阈值
 python3 -m oss_radar scan --edition pro --days 7 --limit 25 --risk-threshold 40 --min-signal 80 --mine-issues 4
 
-# 一键生成无外部 CDN 依赖的静态公开看板（支持大众/专业实时切换）
-python3 -m oss_radar scan --format html --days 7 --limit 30 --mine-issues 5 --output _site/index.html
+# 一键生成无外部 CDN 依赖的静态公开看板（内置 EN/中文 与 Lite/Pro 切换）
+python3 -m oss_radar scan --format html --lang zh --days 7 --limit 30 --mine-issues 5 --output _site/index.html
 
 # 单独深挖某个爆款仓库的 Open Issue 机会点
-python3 -m oss_radar opportunities walidboulanouar/freefall --edition lite
+python3 -m oss_radar opportunities walidboulanouar/freefall --edition lite --lang zh
 
 # 体检单个仓库是否存在刷星风险
 python3 -m oss_radar audit walidboulanouar/freefall

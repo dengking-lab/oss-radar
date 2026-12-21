@@ -19,6 +19,7 @@ from .github_api import (
 from .mcp_server import serve_stdio
 from .opportunities import RepoOpportunity, mine_opportunities
 from .report import (
+    SUPPORTED_LANGS,
     render_opportunity_lite_markdown,
     render_opportunity_markdown,
     render_scan_json,
@@ -32,13 +33,14 @@ from .site import render_board_html
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="oss-radar",
-        description="Zero-dependency GitHub trending opportunity radar with Lite (大众版) & Pro (专业版) editions.",
+        description="Zero-dependency GitHub trending opportunity radar with Lite/Pro editions and EN/ZH i18n.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     scan = sub.add_parser("scan", help="Scan recent trending repos, filter spam, and rank signals.")
-    scan.add_argument("--edition", choices=["lite", "pro"], default="pro", help="Output edition: lite (大众直读版) or pro (专业分析版).")
+    scan.add_argument("--edition", choices=["lite", "pro"], default="pro", help="Output edition: lite (plain-language) or pro (full metrics & audit).")
+    scan.add_argument("--lang", choices=list(SUPPORTED_LANGS), default="en", help="Display language for Lite reports and initial HTML board (default: en).")
     scan.add_argument("--days", type=int, default=7, help="Lookback window in days (default: 7).")
     scan.add_argument("--mode", choices=["created", "pushed"], default="created", help="Search by created or pushed date.")
     scan.add_argument("--language", help="Filter by programming language (e.g. rust, python).")
@@ -47,7 +49,7 @@ def _build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--min-signal", type=float, default=0.0, help="Minimum signal score for clean repos (Pro filter).")
     scan.add_argument("--risk-threshold", type=int, default=RISK_THRESHOLD, help=f"Risk score threshold to flag noise (default: {RISK_THRESHOLD}).")
     scan.add_argument("--limit", type=int, default=25, help="Max repositories to fetch (default: 25, max: 100).")
-    scan.add_argument("--top", type=int, default=20, help="Max clean repos displayed in Markdown (default: 20; lite defaults nicely to 10 if unchanged).")
+    scan.add_argument("--top", type=int, default=20, help="Max clean repos displayed in Markdown (default: 20; lite caps at 10).")
     scan.add_argument("--mine-issues", type=int, default=0, help="Mine top open issues for the top N clean repos.")
     scan.add_argument("--issue-limit", type=int, default=15, help="Open issues inspected per repo (default: 15).")
     scan.add_argument("--format", choices=["markdown", "json", "html"], default="markdown", help="Output format (markdown, json, or static html board).")
@@ -57,7 +59,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     opp = sub.add_parser("opportunities", help="Mine open issues of a repository for differentiation gaps.")
     opp.add_argument("repo", help="Target repository in owner/repo format.")
-    opp.add_argument("--edition", choices=["lite", "pro"], default="pro", help="Output edition: lite (大众直读版) or pro (专业分析版).")
+    opp.add_argument("--edition", choices=["lite", "pro"], default="pro", help="Output edition: lite (plain-language) or pro (evidence-backed).")
+    opp.add_argument("--lang", choices=list(SUPPORTED_LANGS), default="en", help="Display language for Lite briefs (default: en).")
     opp.add_argument("--issue-limit", type=int, default=25, help="Max open issues to analyze (default: 25).")
     opp.add_argument("--format", choices=["markdown", "json"], default="markdown", help="Output format.")
     opp.add_argument("--output", "-o", help="Write output to a file path.")
@@ -120,6 +123,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             clusters=clusters,
             opportunities=opportunities,
             edition=args.edition,
+            lang=args.lang,
             risk_threshold=args.risk_threshold,
         )
     elif args.format == "html":
@@ -130,6 +134,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             clusters=clusters,
             opportunities=opportunities,
             risk_threshold=args.risk_threshold,
+            default_lang=args.lang,
         )
     elif args.edition == "lite":
         output = render_scan_lite_markdown(
@@ -139,6 +144,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             clusters=clusters,
             opportunities=opportunities,
             max_rows=min(10, max(1, args.top)),
+            lang=args.lang,
         )
     else:
         output = render_scan_markdown(
@@ -162,7 +168,7 @@ def _cmd_opportunities(args: argparse.Namespace) -> int:
     if args.format == "json":
         content = json.dumps(opp.to_dict(), indent=2, ensure_ascii=False)
     elif args.edition == "lite":
-        content = render_opportunity_lite_markdown(opp)
+        content = render_opportunity_lite_markdown(opp, lang=args.lang)
     else:
         content = render_opportunity_markdown(opp)
     _write_output(content, args.output)

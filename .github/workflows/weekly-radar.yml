@@ -43,10 +43,11 @@ jobs:
           DAYS="${{ github.event.inputs.days || '7' }}"
           MINE="${{ github.event.inputs.mine_issues || '5' }}"
           mkdir -p _site
-          python3 -m oss_radar scan --edition lite --days "$DAYS" --limit 30 --mine-issues "$MINE" --output _site/weekly-lite.md
+          python3 -m oss_radar scan --edition lite --lang en --days "$DAYS" --limit 30 --mine-issues "$MINE" --output _site/weekly-lite-en.md
+          python3 -m oss_radar scan --edition lite --lang zh --days "$DAYS" --limit 30 --mine-issues "$MINE" --output _site/weekly-lite-zh.md
           python3 -m oss_radar scan --edition pro --days "$DAYS" --limit 30 --mine-issues "$MINE" --output _site/weekly-pro.md
-          python3 -m oss_radar scan --format html --days "$DAYS" --limit 30 --mine-issues "$MINE" --output _site/index.html
-          cat _site/weekly-lite.md >> "$GITHUB_STEP_SUMMARY"
+          python3 -m oss_radar scan --format html --lang en --days "$DAYS" --limit 30 --mine-issues "$MINE" --output _site/index.html
+          cat _site/weekly-lite-en.md >> "$GITHUB_STEP_SUMMARY"
           echo -e "\n---\n" >> "$GITHUB_STEP_SUMMARY"
           cat _site/weekly-pro.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -55,7 +56,8 @@ jobs:
         with:
           name: oss-radar-weekly-reports
           path: |
-            _site/weekly-lite.md
+            _site/weekly-lite-en.md
+            _site/weekly-lite-zh.md
             _site/weekly-pro.md
 
       - name: Upload Pages artifact

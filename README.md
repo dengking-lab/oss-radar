@@ -55,14 +55,14 @@ Requires Python 3.10+ and **zero pip dependencies**. Uses `gh` CLI automatically
 git clone https://github.com/dengking-ai/oss-radar.git
 cd oss-radar
 
-# Lite edition (plain-language weekly digest)
-python3 -m oss_radar scan --edition lite --days 7 --limit 25 --mine-issues 4
+# Lite edition (plain-language weekly digest, English default; add --lang zh for Chinese)
+python3 -m oss_radar scan --edition lite --lang en --days 7 --limit 25 --mine-issues 4
 
 # Pro edition (full metrics, audit table & tunable thresholds)
 python3 -m oss_radar scan --edition pro --days 7 --limit 25 --risk-threshold 40 --min-signal 80 --mine-issues 4
 
-# Build a standalone zero-login web dashboard (CDN-free, works globally)
-python3 -m oss_radar scan --format html --days 7 --limit 30 --mine-issues 5 --output _site/index.html
+# Build a standalone zero-login web dashboard (EN/ZH & Lite/Pro switchers, CDN-free)
+python3 -m oss_radar scan --format html --lang en --days 7 --limit 30 --mine-issues 5 --output _site/index.html
 
 # Mine a breakout repo's open issues for differentiation gaps
 python3 -m oss_radar opportunities walidboulanouar/freefall --edition pro
@@ -108,8 +108,8 @@ Copy [`skills/oss-radar/`](skills/oss-radar/SKILL.md) into your agent's skills d
 ## Automated Weekly Board (GitHub Pages)
 
 The included workflow [`.github/workflows/weekly-radar.yml`](.github/workflows/weekly-radar.yml) runs every Monday at `17:00 UTC` (`09:00 AM PT`) to generate:
-1. `_site/index.html` — static Lite/Pro toggleable board deployed to GitHub Pages
-2. `_site/weekly-lite.md` & `_site/weekly-pro.md` — workflow summary + downloadable artifacts
+1. `_site/index.html` — static **EN/ZH** & **Lite/Pro** toggleable board deployed to GitHub Pages (defaults to English; append `?lang=zh` for Chinese)
+2. `_site/weekly-lite-en.md`, `_site/weekly-lite-zh.md` & `_site/weekly-pro.md` — workflow summary + downloadable artifacts
 
 To activate on your fork: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
