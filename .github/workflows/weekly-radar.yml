@@ -1,0 +1,50 @@
+name: Weekly OSS Radar
+
+on:
+  schedule:
+    - cron: "0 17 * * 1" # Mondays 17:00 UTC (09:00 AM America/Los_Angeles in PST)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Lookback window in days"
+        required: false
+        default: "7"
+      mine_issues:
+        description: "Number of top repos to mine issues from"
+        required: false
+        default: "5"
+
+permissions:
+  contents: read
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate weekly opportunity report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OSS_RADAR_USE_URLLIB: "1"
+        run: |
+          DAYS="${{ github.event.inputs.days || '7' }}"
+          MINE="${{ github.event.inputs.mine_issues || '5' }}"
+          python3 -m oss_radar scan \
+            --days "$DAYS" \
+            --limit 30 \
+            --mine-issues "$MINE" \
+            --output radar-report.md
+          cat radar-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: oss-radar-weekly-report
+          path: radar-report.md
