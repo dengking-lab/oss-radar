@@ -20,7 +20,7 @@ def render_board_html(
     clusters: dict[str, int],
     opportunities: list[RepoOpportunity] | None = None,
     risk_threshold: int = RISK_THRESHOLD,
-    repo_url: str = "https://github.com/dengking-ai/oss-radar",
+    repo_url: str = "https://github.com/dengking-lab/oss-radar",
     default_lang: str = "en",
 ) -> str:
     """Render a self-contained, CDN-free static HTML board with Lite/Pro and EN/ZH switchers."""

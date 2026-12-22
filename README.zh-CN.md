@@ -4,7 +4,7 @@
 
 **一条零依赖命令：拦截刷星假热榜（`2,865★ / 0 Fork`），从爆款开源仓库的真实 Issue 里挖掘下一个 MVP 机会。**
 
-[English](README.md) · **简体中文** · [公开每周看板 (GitHub Pages)](https://dengking-ai.github.io/oss-radar/?lang=zh) · [大众版样稿](examples/weekly-2026-12-20-lite-zh.md) · [专业版样稿](examples/weekly-2026-12-20.md)
+[English](README.md) · **简体中文** · [公开每周看板 (GitHub Pages)](https://dengking-lab.github.io/oss-radar/?lang=zh) · [大众版样稿](examples/weekly-2026-12-20-lite-zh.md) · [专业版样稿](examples/weekly-2026-12-20.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](pyproject.toml)
@@ -53,7 +53,7 @@
 仅需 Python 3.10+，**零第三方依赖**。默认复用本机 `gh` 登录态，也支持 `GITHUB_TOKEN` + 标准库 `urllib`。
 
 ```bash
-git clone https://github.com/dengking-ai/oss-radar.git
+git clone https://github.com/dengking-lab/oss-radar.git
 cd oss-radar
 
 # 大众精选版：中文大白话周报（不加 --lang 默认输出英文）
@@ -106,8 +106,8 @@ python3 -m unittest discover -s tests -v
 
 ## 所属零依赖 Agent 可靠性三件套
 
-- [oss-radar](https://github.com/dengking-ai/oss-radar) — 过滤刷星假热榜、从真实 Issue 挖掘机会
-- [skill-guard](https://github.com/dengking-ai/skill-guard) — 审计与转换 `SKILL.md` / `AGENTS.md` / `.mdc`
-- [mcp-doctor](https://github.com/dengking-ai/mcp-doctor) — MCP Server 健康体检、测速与工具投毒检测
+- [oss-radar](https://github.com/dengking-lab/oss-radar) — 过滤刷星假热榜、从真实 Issue 挖掘机会
+- [skill-guard](https://github.com/dengking-lab/skill-guard) — 审计与转换 `SKILL.md` / `AGENTS.md` / `.mdc`
+- [mcp-doctor](https://github.com/dengking-lab/mcp-doctor) — MCP Server 健康体检、测速与工具投毒检测
 
 开源协议：[MIT](LICENSE)

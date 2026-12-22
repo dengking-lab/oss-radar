@@ -4,7 +4,7 @@
 
 **Catch star-farmed spam (`2,865★ / 0 forks`) and mine real GitHub Trending MVP opportunities in one zero-dependency command.**
 
-**English** · [简体中文](README.zh-CN.md) · [Live Weekly Board (GitHub Pages)](https://dengking-ai.github.io/oss-radar/) · [Lite Sample](examples/weekly-2026-12-20-lite.md) · [Pro Sample](examples/weekly-2026-12-20.md)
+**English** · [简体中文](README.zh-CN.md) · [Live Weekly Board (GitHub Pages)](https://dengking-lab.github.io/oss-radar/) · [Lite Sample](examples/weekly-2026-12-20-lite.md) · [Pro Sample](examples/weekly-2026-12-20.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](pyproject.toml)
@@ -52,7 +52,7 @@ See full snapshots: [Pro Report](examples/weekly-2026-12-20.md) · [Lite Digest]
 Requires Python 3.10+ and **zero pip dependencies**. Uses `gh` CLI automatically when authenticated, or falls back to `GITHUB_TOKEN` + stdlib `urllib`.
 
 ```bash
-git clone https://github.com/dengking-ai/oss-radar.git
+git clone https://github.com/dengking-lab/oss-radar.git
 cd oss-radar
 
 # Lite edition (plain-language weekly digest, English default; add --lang zh for Chinese)
@@ -123,9 +123,9 @@ python3 -m unittest discover -s tests -v
 
 ## Agent Reliability Stack
 
-- [oss-radar](https://github.com/dengking-ai/oss-radar) — Discover real trending repos & mine issue gaps
-- [skill-guard](https://github.com/dengking-ai/skill-guard) — Audit & convert `SKILL.md` / `AGENTS.md` / `.mdc`
-- [mcp-doctor](https://github.com/dengking-ai/mcp-doctor) — Probe, benchmark & lint MCP servers
+- [oss-radar](https://github.com/dengking-lab/oss-radar) — Discover real trending repos & mine issue gaps
+- [skill-guard](https://github.com/dengking-lab/skill-guard) — Audit & convert `SKILL.md` / `AGENTS.md` / `.mdc`
+- [mcp-doctor](https://github.com/dengking-lab/mcp-doctor) — Probe, benchmark & lint MCP servers
 
 ## License
 

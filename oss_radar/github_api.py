@@ -12,7 +12,7 @@ import urllib.request
 from typing import Any
 
 API_BASE = "https://api.github.com"
-USER_AGENT = "oss-radar/0.1.0 (+https://github.com/dengking-ai/oss-radar)"
+USER_AGENT = "oss-radar/0.1.0 (+https://github.com/dengking-lab/oss-radar)"
 
 
 class GitHubAPIError(RuntimeError):
