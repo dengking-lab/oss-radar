@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oss-radar"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zero-dependency GitHub trending opportunity radar with anti-spam filtering, issue-driven gap mining, CLI, stdio MCP server, and Agent Skill."
 readme = "README.md"
 license = { text = "MIT" }
